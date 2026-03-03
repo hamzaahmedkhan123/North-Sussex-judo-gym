@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>North Sussex Judo – Monthly Training Fee Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>North Sussex Judo</h1>
+            <p class="subtitle">Monthly Training Fee Calculator</p>
+        </header>
+
+        <main>
+            <section class="calculator-card">
+                <form id="calcForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="athleteName">Athlete Name</label>
+                            <input type="text" id="athleteName" placeholder="Enter athlete's name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="trainingPlan">Training Plan</label>
+                            <select id="trainingPlan" required>
+                                <option value="" disabled selected>Select a plan</option>
+                                <option value="Beginner">Beginner (£25/week)</option>
+                                <option value="Intermediate">Intermediate (£30/week)</option>
+                                <option value="Elite">Elite (£35/week)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentWeight">Current Weight (kg)</label>
+                            <input type="number" id="currentWeight" step="0.1" min="0" placeholder="e.g. 75.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weightCategory">Competition Weight Category</label>
+                            <select id="weightCategory" required>
+                                <option value="" disabled selected>Select category</option>
+                                <option value="66">Flyweight (66kg)</option>
+                                <option value="73">Lightweight (73kg)</option>
+                                <option value="81">Light-Middleweight (81kg)</option>
+                                <option value="90">Middleweight (90kg)</option>
+                                <option value="100">Light-Heavyweight (100kg)</option>
+                                <option value="unlimited">Heavyweight (Unlimited)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numCompetitions">Number of Competitions</label>
+                            <input type="number" id="numCompetitions" min="0" value="0" placeholder="0">
+                            <small id="compNote" class="hidden">Beginners cannot enter competitions.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="coachingHours">Private Coaching Hours (max 5/week)</label>
+                            <input type="number" id="coachingHours" min="0" max="5" step="0.5" value="0" placeholder="0">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-calculate">Calculate Monthly Fees</button>
+                </form>
+            </section>
+
+            <section id="resultSection" class="result-card hidden">
+                <div class="result-header">
+                    <h2>Calculation Result</h2>
+                    <p id="resAthleteName" class="athlete-display"></p>
+                </div>
+                
+                <div class="result-body">
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span>Training Fees (4 weeks)</span>
+                            <span id="resTrainingCost" class="cost-value">£0.00</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Private Coaching</span>
+                            <span id="resCoachingCost" class="cost-value">£0.00</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>Competition Entries</span>
+                            <span id="resCompCost" class="cost-value">£0.00</span>
+                        </div>
+                        <hr>
+                        <div class="cost-item total">
+                            <span>Total Monthly Cost</span>
+                            <span id="resTotalCost" class="cost-value">£0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="weight-status">
+                        <h3>Weight Comparison</h3>
+                        <div id="weightBadge" class="badge">
+                            <span id="resWeightStatus">Checking...</span>
+                        </div>
+                        <p id="resWeightDetail" class="weight-detail"></p>
+                    </div>
+                </div>
+                
+                <button id="resetBtn" class="btn-secondary">Reset Calculator</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 North Sussex Judo Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
